@@ -1,0 +1,39 @@
+version: '3.8'
+
+services:
+  app:
+    build: .
+    ports:
+      - "3000:3000"
+    environment:
+      - MONGO_URI=mongodb://mongo:27017/mongoflix
+      - PORT=3000
+    depends_on:
+      - mongo
+    volumes:
+      - .:/usr/src/app
+      - /usr/src/app/node_modules
+
+  mongo:
+    image: mongo:6
+    ports:
+      - "27017:27017"
+    volumes:
+      - mongo-data:/data/db
+
+  mongo-seed:
+    image: mongo:6
+    depends_on:
+      - mongo
+    volumes:
+      - ./data:/data
+    command: >
+      bash -c "
+      until mongosh --host mongo --eval 'print(\"waited for connection\")'; do sleep 2; done;
+      mongoimport --host mongo --db mongoflix --collection directors --drop --file /data/directors.bson;
+      mongoimport --host mongo --db mongoflix --collection movies --drop --file /data/movies.bson;
+      mongoimport --host mongo --db mongoflix --collection reviews --drop --file /data/reviews.bson;
+      "
+
+volumes:
+  mongo-data:

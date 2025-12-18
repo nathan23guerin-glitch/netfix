@@ -1,0 +1,28 @@
+{
+  "name": "nosql-tpj1",
+  "version": "1.0.0",
+  "description": "Maintenant qu'on connaît mieux MongoDB, on va pouvoir le mettre en application dans un environnement qu'on connaît bien, une app Express !\r Le but de cet exercice est de gérer une collection de films. MongoDB sera utilisé pour stocker les données.",
+  "main": "index.js",
+  "scripts": {
+    "start": "node index.js",
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/wololobzh/NoSQL-TPJ1.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "bugs": {
+    "url": "https://github.com/wololobzh/NoSQL-TPJ1/issues"
+  },
+  "homepage": "https://github.com/wololobzh/NoSQL-TPJ1#readme",
+  "dependencies": {
+    "dotenv": "^17.2.3",
+    "express": "^5.2.1",
+    "joi": "^18.0.2",
+    "mongoose": "^9.0.2"
+  }
+}
