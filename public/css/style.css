@@ -34,7 +34,7 @@ header {
     align-items: center;
     margin-bottom: 4rem;
     padding-bottom: 1rem;
-    border-bottom: 1px solid rgba(255,255,255,0.1);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
 }
 
 .logo {
@@ -59,7 +59,8 @@ nav button {
     font-weight: 600;
 }
 
-nav button.active, nav button:hover {
+nav button.active,
+nav button:hover {
     color: var(--text-main);
 }
 
@@ -113,7 +114,7 @@ nav button.active, nav button:hover {
     background: var(--bg-card);
     border-radius: 16px;
     padding: 2rem;
-    border: 1px solid rgba(255,255,255,0.05);
+    border: 1px solid rgba(255, 255, 255, 0.05);
     transition: transform 0.3s, border-color 0.3s;
     position: relative;
     overflow: hidden;
@@ -186,11 +187,16 @@ nav button.active, nav button:hover {
 
 .modal-content {
     background-color: var(--bg-card);
-    margin: 10% auto;
+    margin: 5vh auto;
+    /* Adjusted margin to be centered vertically more nicely */
     padding: 2.5rem;
-    border: 1px solid rgba(255,255,255,0.1);
+    border: 1px solid rgba(255, 255, 255, 0.1);
     width: 90%;
     max-width: 500px;
+    max-height: 90vh;
+    /* Limit height to viewport height */
+    overflow-y: auto;
+    /* Enable vertical scrolling */
     border-radius: 16px;
     box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
     position: relative;
@@ -216,18 +222,22 @@ nav button.active, nav button:hover {
     font-size: 0.9rem;
 }
 
-.form-group input, .form-group select, .form-group textarea {
+.form-group input,
+.form-group select,
+.form-group textarea {
     width: 100%;
     padding: 0.8rem;
-    background: rgba(255,255,255,0.05);
-    border: 1px solid rgba(255,255,255,0.1);
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.1);
     border-radius: 8px;
     color: white;
     font-family: inherit;
     transition: border-color 0.3s;
 }
 
-.form-group input:focus, .form-group select:focus, .form-group textarea:focus {
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
     outline: none;
     border-color: var(--primary);
 }
@@ -245,6 +255,13 @@ nav button.active, nav button:hover {
 }
 
 @keyframes fadeIn {
-    from { opacity: 0; transform: translateY(20px); }
-    to { opacity: 1; transform: translateY(0); }
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
 }
